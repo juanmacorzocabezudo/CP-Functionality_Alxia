@@ -134,9 +134,17 @@ tableextension 50006 AlxiaItems extends Item
             Description = '292';
 
             trigger OnValidate()
+            var
+                SandachReplenishmentErr: Label 'El producto no puede ser un producto intermedio o producto terminado, este producto su sistema de reposición es ensamblado';
+                SandachComponentErr: Label 'No se puede desmarcar Sandach en el producto %1 porque su receta o subrecetas contienen un producto con sistema de reposición Compra y Sandach activado.', Comment = '%1 = número de producto';
             begin
+                if Rec."Replenishment System" <> Rec."Replenishment System"::Purchase then begin
+                    if (Rec."Replenishment System" <> Rec."Replenishment System"::Assembly) or Rec.AGRALASandach then
+                        Error(SandachReplenishmentErr);
+                    if HasPurchasedSandachComponent(Rec."No.") then
+                        Error(SandachComponentErr, Rec."No.");
+                end;
                 AGRALASandachFuncion(Rec."No.");
-                IF NOT(Rec."Replenishment System" = Rec."Replenishment System"::Purchase)THEN ERROR('El producto no puede ser un producto intermedio o producto terminado, este producto su sistema de reposición es ensamblado');
             end;
         }
         field(50034; AGRALALastDirectCost; Decimal)
@@ -293,6 +301,39 @@ tableextension 50006 AlxiaItems extends Item
                 BOMComponent.MODIFY;
             UNTIL BOMComponent.NEXT = 0;
     end;
+    local procedure HasPurchasedSandachComponent(RootItemNo: Code[20]): Boolean
+    var
+        Component: Record "BOM Component";
+        ComponentItem: Record Item;
+        PendingItems: List of [Code[20]];
+        VisitedItems: List of [Code[20]];
+        ItemNo: Code[20];
+    begin
+        PendingItems.Add(RootItemNo);
+        ComponentItem.SetLoadFields("Replenishment System", AGRALASandach);
+        while PendingItems.Count() > 0 do begin
+            ItemNo := PendingItems.Get(PendingItems.Count());
+            PendingItems.RemoveAt(PendingItems.Count());
+            if not VisitedItems.Contains(ItemNo) then begin
+                VisitedItems.Add(ItemNo);
+                Component.Reset();
+                Component.SetLoadFields("No.");
+                Component.SetRange("Parent Item No.", ItemNo);
+                Component.SetRange(Type, Component.Type::Item);
+                if Component.FindSet() then
+                    repeat
+                        if not VisitedItems.Contains(Component."No.") then begin
+                            ComponentItem.Get(Component."No.");
+                            if (ComponentItem."Replenishment System" = ComponentItem."Replenishment System"::Purchase) and ComponentItem.AGRALASandach then
+                                exit(true);
+                            PendingItems.Add(Component."No.");
+                        end;
+                    until Component.Next() = 0;
+            end;
+        end;
+        exit(false);
+    end;
+
     local procedure AGRALASandachFuncion(pProducto: Code[20])
     var
         rlBOMComponent: Record "BOM Component";

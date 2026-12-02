@@ -3488,6 +3488,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit AlxRecetasNiveles - NamedType Text000</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3479058378 - Method 1575232195 - NamedType 3231527662" size-unit="char" translate="yes" xml:space="preserve">
+          <source>El margen porcentual debe ser inferior al 100%.</source>
+          <note from="Developer" annotates="general" priority="2">The percentage margin must be less than 100 percent.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit FuncionesVarias - Method CalculateProposedPrice - NamedType InvalidPercentageMarginErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3479058378 - Method 124402404 - NamedType 3970279829" size-unit="char" translate="yes" xml:space="preserve">
           <source>Esta accion copiara la plantilla a la receta, quiere copiarlo?</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -16642,6 +16647,16 @@
           <source>Sandach</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension AlxiaItems - Field AGRALASandach - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 242375053 - Field 3709649710 - Method 2126772001 - NamedType 2456540441" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 242375053">
+          <source>El producto no puede ser un producto intermedio o producto terminado, este producto su sistema de reposición es ensamblado</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension AlxiaItems - Field AGRALASandach - Method OnValidate - NamedType SandachReplenishmentErr</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 242375053 - Field 3709649710 - Method 2126772001 - NamedType 3141327972" size-unit="char" translate="yes" xml:space="preserve" al-object-target="TableExtension 242375053">
+          <source>No se puede desmarcar Sandach en el producto %1 porque su receta o subrecetas contienen un producto con sistema de reposición Compra y Sandach activado.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = número de producto</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension AlxiaItems - Field AGRALASandach - Method OnValidate - NamedType SandachComponentErr</note>
         </trans-unit>
         <trans-unit id="TableExtension 242375053 - Field 1351634167 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Stock disponible</source>

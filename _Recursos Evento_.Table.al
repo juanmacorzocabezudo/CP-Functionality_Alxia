@@ -235,6 +235,7 @@ table 50003 "Recursos Evento"
     var gt_evento: Record Evento;
     gt_recurso: Record Resource;
     gt_linrecurso: Record "Asignacion Recursos Eventos";
+    FuncionesVarias: Codeunit FuncionesVarias;
     local procedure lfu_CalculaImporte()
     var
         GLSetup: Record "General Ledger Setup";
@@ -251,8 +252,7 @@ table 50003 "Recursos Evento"
             // "Coste Unitario" := gt_recurso."Unit Cost";
             "Coste Total":=Cantidad * "Coste Unitario";
             // Precio := gt_recurso."Unit Price";
-            IF "Tipo Margen" = Rec."Tipo Margen"::Porcentaje THEN "Precio Propuesto":=("Coste Total" * (1 + "Valor Margen" / 100)) / Cantidad
-            ELSE IF "Tipo Margen" = Rec."Tipo Margen"::Importe THEN "Precio Propuesto":=("Coste Total" + (Cantidad * "Valor Margen")) / Cantidad;
+            "Precio Propuesto" := FuncionesVarias.CalculateProposedPrice("Coste Unitario", "Tipo Margen" = "Tipo Margen"::Porcentaje, "Valor Margen");
             // Inicio ADV002
             // ADV002 "Precio Real" := "Precio Propuesto";
             // Fin ADV002
@@ -275,8 +275,7 @@ table 50003 "Recursos Evento"
                 "Coste Unitario":=gt_recurso."Unit Cost";
             "Coste Total":=Cantidad * "Coste Unitario";
             Precio:=gt_recurso."Unit Price";
-            IF "Tipo Margen" = Rec."Tipo Margen"::Porcentaje THEN "Precio Propuesto":=("Coste Total" * (1 + "Valor Margen" / 100)) / Cantidad
-            ELSE IF "Tipo Margen" = Rec."Tipo Margen"::Importe THEN "Precio Propuesto":=("Coste Total" + (Cantidad * "Valor Margen")) / Cantidad;
+            "Precio Propuesto" := FuncionesVarias.CalculateProposedPrice("Coste Unitario", "Tipo Margen" = "Tipo Margen"::Porcentaje, "Valor Margen");
             // Inicio ADV002
             // ADV002 "Precio Real" := "Precio Propuesto";
             // Fin ADV002

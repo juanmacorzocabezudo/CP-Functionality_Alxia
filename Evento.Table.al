@@ -1093,22 +1093,7 @@ table 50004 Evento
                         lt_LineaEventos."Coste Total Unitario" := lt_LineaEventos."Coste Total" / ("Total Adultos")
                     ELSE
                         lt_LineaEventos."Coste Total Unitario" := 0;
-                    IF lt_LineaEventos."Tipo Margen" = lt_LineaEventos."Tipo Margen"::Importe THEN // Inicio ADV005
-                        // ADV005 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo"  + (lt_LineaEventos.Cantidad * lt_LineaEventos."Valor Margen")
-                        // ADV007 IF lt_LineaEventos."Precio Propuesto" = 0 THEN
-                        // Inicio ADV007
-                        // ADV007 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo"  + (lt_LineaEventos.Cantidad * lt_LineaEventos."Valor Margen")
-                        lt_LineaEventos."Precio Propuesto" := lt_LineaEventos."Coste Total Unitario" + lt_LineaEventos."Valor Margen"
-                    // Fin ADV007
-                    // Fin ADV005
-                    ELSE IF lt_LineaEventos."Tipo Margen" = lt_LineaEventos."Tipo Margen"::Porcentaje THEN // Inicio ADV005
-                                                                                                           // ADV005 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo" * (1 + lt_LineaEventos."Valor Margen"/100);
-                                                                                                           // ADV007 IF lt_LineaEventos."Precio Propuesto" = 0 THEN
-                                                                                                           // Inicio ADV007
-                                                                                                           // ADV007 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo" * (1 + lt_LineaEventos."Valor Margen"/100);
-                        lt_LineaEventos."Precio Propuesto" := lt_LineaEventos."Coste Total Unitario" * (1 + lt_LineaEventos."Valor Margen" / 100);
-                    // Fin ADV007
-                    // Fin ADV005
+                    lt_LineaEventos.gfu_CalculaPrecioPropuesto();
                     // Inicio ADV005
                     // ADV005 lt_LineaEventos."Precio Propuesto" := ROUND((lt_LineaEventos."Precio Propuesto" / "Total Adultos") + lt_LineaEventos."Coste Indirecto Pan" + lt_LineaEventos."Precio Venta Recursos",GLSetup."Amount Rounding Precision");
                     // ADV007 IF lt_LineaEventos."Precio Propuesto" = 0 THEN
@@ -1164,22 +1149,7 @@ table 50004 Evento
                         lt_LineaEventos."Coste Total Unitario" := lt_LineaEventos."Coste Total" / lt_LineaEventos.Cantidad
                     ELSE
                         lt_LineaEventos."Coste Total Unitario" := 0;
-                    IF lt_LineaEventos."Tipo Margen" = lt_LineaEventos."Tipo Margen"::Importe THEN // Inicio ADV005
-                        // ADV005 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo"  + (lt_LineaEventos.Cantidad * lt_LineaEventos."Valor Margen")
-                        // ADV007 IF lt_LineaEventos."Precio Propuesto" = 0 THEN
-                        // Inicio ADV007
-                        // ADV007 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo"  + (lt_LineaEventos.Cantidad * lt_LineaEventos."Valor Margen")
-                        lt_LineaEventos."Precio Propuesto" := lt_LineaEventos."Coste Total Unitario" + lt_LineaEventos."Valor Margen"
-                    // Fin ADV007
-                    // Fin ADV005
-                    ELSE IF lt_LineaEventos."Tipo Margen" = lt_LineaEventos."Tipo Margen"::Porcentaje THEN // Inicio ADV005
-                                                                                                           // ADV005 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo" * (1 + lt_LineaEventos."Valor Margen"/100);
-                                                                                                           // ADV007 IF lt_LineaEventos."Precio Propuesto" = 0 THEN
-                                                                                                           // Inicio ADV007
-                                                                                                           // ADV007 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo" * (1 + lt_LineaEventos."Valor Margen"/100);
-                        lt_LineaEventos."Precio Propuesto" := lt_LineaEventos."Coste Total Unitario" * (1 + lt_LineaEventos."Valor Margen" / 100);
-                    // Fin ADV007
-                    // Fin ADV005
+                    lt_LineaEventos.gfu_CalculaPrecioPropuesto();
                     // Inicio ADV005
                     // ADV005 lt_LineaEventos."Precio Propuesto" := ROUND((lt_LineaEventos."Precio Propuesto"  / "Total Ninos") + lt_LineaEventos."Coste Indirecto Pan" + lt_LineaEventos."Precio Venta Recursos",GLSetup."Amount Rounding Precision");
                     // ADV007 IF lt_LineaEventos."Precio Propuesto" = 0 THEN
@@ -1297,22 +1267,7 @@ table 50004 Evento
                         lt_LineaEventos."Coste Total Unitario" := lt_LineaEventos."Coste Total" / ("Total Adultos" + "Total Ninos")
                     ELSE
                         lt_LineaEventos."Coste Total Unitario" := 0;
-                    IF lt_LineaEventos."Tipo Margen" = lt_LineaEventos."Tipo Margen"::Importe THEN // Inicio ADV005
-                        // ADV005 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo"  + (lt_LineaEventos.Cantidad * lt_LineaEventos."Valor Margen")
-                        // ADV007 IF lt_LineaEventos."Precio Propuesto" = 0 THEN
-                        // Inicio ADV007
-                        // ADV007 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo"  + (lt_LineaEventos.Cantidad * lt_LineaEventos."Valor Margen")
-                        lt_LineaEventos."Precio Propuesto" := lt_LineaEventos."Coste Total Unitario" + lt_LineaEventos."Valor Margen"
-                    // Fin ADV007
-                    // Fin ADV005
-                    ELSE IF lt_LineaEventos."Tipo Margen" = lt_LineaEventos."Tipo Margen"::Porcentaje THEN // Inicio ADV005
-                                                                                                           // ADV005 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo" * (1 + lt_LineaEventos."Valor Margen"/100);
-                                                                                                           // ADV007 IF lt_LineaEventos."Precio Propuesto" = 0 THEN
-                                                                                                           // Inicio ADV007
-                                                                                                           // ADV007 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo" * (1 + lt_LineaEventos."Valor Margen"/100);
-                        lt_LineaEventos."Precio Propuesto" := lt_LineaEventos."Coste Total Unitario" * (1 + lt_LineaEventos."Valor Margen" / 100);
-                    // Fin ADV007
-                    // Fin ADV005
+                    lt_LineaEventos.gfu_CalculaPrecioPropuesto();
                     // Inicio ADV005
                     // ADV007 IF lt_LineaEventos."Precio Propuesto" = 0 THEN
                     // Fin ADV005
@@ -1338,6 +1293,7 @@ table 50004 Evento
             // Fin ADV006
             // Inicio ADV004
             Rec."Coste Total Recursos" := CosteRecursos;
+            Rec.CalcFields("Coste Total Elaboracion");
             Rec."Coste Total Visualizado" := Rec."Coste Total Elaboracion" + Rec."Coste Total Recursos";
             // Fin ADV004
             MODIFY;
@@ -1391,6 +1347,7 @@ table 50004 Evento
                     // Fin ADV008
                     // Inicio ADV004
                     Rec."Coste Total Recursos" := CosteRecursos;
+                    Rec.CalcFields("Coste Total Elaboracion");
                     Rec."Coste Total Visualizado" := Rec."Coste Total Elaboracion" + Rec."Coste Total Recursos";
                     // Fin ADV004
                     MODIFY;
@@ -2396,22 +2353,7 @@ table 50004 Evento
                     END;
                 END;
                 //--
-                IF lt_LineaEventos."Tipo Margen" = lt_LineaEventos."Tipo Margen"::Importe THEN // Inicio ADV005
-                    // ADV005 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo"  + (lt_LineaEventos.Cantidad * lt_LineaEventos."Valor Margen")
-                    // ADV007 IF lt_LineaEventos."Precio Propuesto" = 0 THEN
-                    // Inicio ADV007
-                    // ADV007 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo"  + (lt_LineaEventos.Cantidad * lt_LineaEventos."Valor Margen")
-                    lt_LineaEventos."Precio Propuesto" := lt_LineaEventos."Coste Total Unitario" + lt_LineaEventos."Valor Margen"
-                // Fin ADV007
-                // Fin ADV005
-                ELSE IF lt_LineaEventos."Tipo Margen" = lt_LineaEventos."Tipo Margen"::Porcentaje THEN // Inicio ADV005
-                                                                                                       // ADV005 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo" * (1 + lt_LineaEventos."Valor Margen"/100);
-                                                                                                       // ADV007 IF lt_LineaEventos."Precio Propuesto" = 0 THEN
-                                                                                                       // Inicio ADV007
-                                                                                                       // ADV007 lt_LineaEventos."Precio Propuesto":= lt_LineaEventos."Coste Directo" * (1 + lt_LineaEventos."Valor Margen"/100);
-                    lt_LineaEventos."Precio Propuesto" := lt_LineaEventos."Coste Total Unitario" * (1 + lt_LineaEventos."Valor Margen" / 100);
-                // Fin ADV007
-                // Fin ADV005
+                lt_LineaEventos.gfu_CalculaPrecioPropuesto();
                 // Inicio ADV005
                 // ADV005 lt_LineaEventos."Precio Propuesto" := ROUND((lt_LineaEventos."Precio Propuesto" / "Total Adultos") + lt_LineaEventos."Coste Indirecto Pan" + lt_LineaEventos."Precio Venta Recursos",GLSetup."Amount Rounding Precision");
                 // ADV007 IF lt_LineaEventos."Precio Propuesto" = 0 THEN

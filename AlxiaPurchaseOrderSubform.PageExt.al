@@ -53,6 +53,7 @@ pageextension 50022 AlxiaPurchaseOrderSubform extends "Purchase Order Subform"
         modify("Unit Cost (LCY)")
         {
             Visible = true;
+            Editable = false;
             Caption = 'Coste unitario con descuento';
         }
         modify("Unit Price (LCY)")

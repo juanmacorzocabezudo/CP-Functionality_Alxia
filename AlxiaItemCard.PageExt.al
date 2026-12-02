@@ -15,7 +15,7 @@ pageextension 50001 AlxiaItemCard extends "Item Card"
                 DecimalPlaces = 2: 3;
                 Caption = 'Último coste directo';
                 Editable = false;
-                Visible = true;
+                Visible = false;
 
                 trigger OnDrillDown()
                 var

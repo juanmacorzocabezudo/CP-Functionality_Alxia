@@ -218,14 +218,14 @@ table 50002 "Lineas Evento"
 
             trigger OnValidate()
             begin
-                lfu_CalculaPrecioPropuesto;
+                gfu_CalculaPrecioPropuesto;
             end;
         }
         field(16; "Valor Margen"; Decimal)
         {
             trigger OnValidate()
             begin
-                lfu_CalculaPrecioPropuesto;
+                gfu_CalculaPrecioPropuesto;
             end;
         }
         field(17; "Coste Indirecto Recursos"; Decimal)
@@ -578,12 +578,10 @@ table 50002 "Lineas Evento"
         END;
     end;
 
-    local procedure lfu_CalculaPrecioPropuesto()
+    procedure gfu_CalculaPrecioPropuesto()
     begin
-        IF "Tipo Margen" = "Tipo Margen"::Importe THEN
-            "Precio Propuesto" := "Coste Total Unitario" + "Valor Margen"
-        ELSE
-            "Precio Propuesto" := "Coste Total Unitario" * (1 + "Valor Margen" / 100);
+        "Precio Propuesto" := FuncionesVarias.CalculateProposedPrice(
+            "Coste Total Unitario", "Tipo Margen" = "Tipo Margen"::Porcentaje, "Valor Margen");
     end;
 
     local procedure lfu_CalculaImportes()

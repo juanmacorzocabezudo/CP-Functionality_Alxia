@@ -7,6 +7,18 @@ codeunit 50003 FuncionesVarias
 
     VAR VarFirstOrderNo: Code[20];
     SkipQuestion: Boolean;
+
+    procedure CalculateProposedPrice(UnitCost: Decimal; PercentageMargin: Boolean; Margin: Decimal): Decimal
+    var
+        InvalidPercentageMarginErr: Label 'El margen porcentual debe ser inferior al 100%.', Comment = 'The percentage margin must be less than 100 percent.';
+    begin
+        if not PercentageMargin then
+            exit(UnitCost + Margin);
+        if Margin >= 100 then
+            Error(InvalidPercentageMarginErr);
+        exit(UnitCost / (1 - Margin / 100));
+    end;
+
     PROCEDURE CreateAssamblyOrders(VAR ParAssemblyHeader: Record 900);
     VAR
         AssemblyLineLocal: Record 901;

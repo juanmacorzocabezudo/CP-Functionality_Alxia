@@ -364,8 +364,7 @@ table 50016 "Productos Evento"
             // "Coste Unitario" := gt_recurso."Unit Cost";
             "Coste Total":=Cantidad * "Coste Unitario";
             // Precio := gt_recurso."Unit Price";
-            IF "Tipo Margen" = Rec."Tipo Margen"::Porcentaje THEN "Precio Propuesto":=("Coste Total" * (1 + "Valor Margen" / 100)) / Cantidad
-            ELSE IF "Tipo Margen" = Rec."Tipo Margen"::Importe THEN "Precio Propuesto":=("Coste Total" + (Cantidad * "Valor Margen")) / Cantidad;
+            "Precio Propuesto" := FuncionesVarias.CalculateProposedPrice("Coste Unitario", "Tipo Margen" = "Tipo Margen"::Porcentaje, "Valor Margen");
             // Inicio ADV002
             // ADV002 "Precio Real" := "Precio Propuesto";
             // Fin ADV002
@@ -395,8 +394,7 @@ table 50016 "Productos Evento"
             //SL: Fin
             "Coste Total":=Cantidad * "Coste Unitario";
             Precio:=gt_producto."Unit Price";
-            IF "Tipo Margen" = Rec."Tipo Margen"::Porcentaje THEN "Precio Propuesto":=("Coste Total" * (1 + "Valor Margen" / 100)) / Cantidad
-            ELSE IF "Tipo Margen" = Rec."Tipo Margen"::Importe THEN "Precio Propuesto":=("Coste Total" + (Cantidad * "Valor Margen")) / Cantidad;
+            "Precio Propuesto" := FuncionesVarias.CalculateProposedPrice("Coste Unitario", "Tipo Margen" = "Tipo Margen"::Porcentaje, "Valor Margen");
             // Inicio ADV002
             // ADV002 "Precio Real" := "Precio Propuesto";
             // Fin ADV002
@@ -436,8 +434,7 @@ table 50016 "Productos Evento"
             //SL: Fin
             "Coste Total":=Cantidad * "Coste Unitario";
             Precio:=gt_producto."Unit Price";
-            IF "Tipo Margen" = Rec."Tipo Margen"::Porcentaje THEN "Precio Propuesto":=("Coste Total" * (1 + "Valor Margen" / 100)) / Cantidad
-            ELSE IF "Tipo Margen" = Rec."Tipo Margen"::Importe THEN "Precio Propuesto":=("Coste Total" + (Cantidad * "Valor Margen")) / Cantidad;
+            "Precio Propuesto" := FuncionesVarias.CalculateProposedPrice("Coste Unitario", "Tipo Margen" = "Tipo Margen"::Porcentaje, "Valor Margen");
             // Inicio ADV002
             // ADV002 "Precio Real" := "Precio Propuesto";
             // Fin ADV002
@@ -468,8 +465,7 @@ table 50016 "Productos Evento"
         //SL: Fin
         RecPE."Coste Total":=RecPE.Cantidad * RecPE."Coste Unitario";
         RecPE.Precio:=gt_producto."Unit Price";
-        if recPE.Cantidad <> 0 then IF RecPE."Tipo Margen" = RecPE."Tipo Margen"::Porcentaje THEN RecPE."Precio Propuesto":=(RecPE."Coste Total" * (1 + RecPE."Valor Margen" / 100)) / RecPE.Cantidad
-            ELSE IF RecPE."Tipo Margen" = RecPE."Tipo Margen"::Importe THEN RecPE."Precio Propuesto":=(RecPE."Coste Total" + (RecPE.Cantidad * RecPE."Valor Margen")) / RecPE.Cantidad;
+        RecPE."Precio Propuesto" := FuncionesVarias.CalculateProposedPrice(RecPE."Coste Unitario", RecPE."Tipo Margen" = RecPE."Tipo Margen"::Porcentaje, RecPE."Valor Margen");
         // Inicio ADV002
         // ADV002 "Precio Real" := "Precio Propuesto";
         // Fin ADV002
