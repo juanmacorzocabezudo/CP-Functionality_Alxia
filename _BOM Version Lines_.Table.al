@@ -9,7 +9,7 @@ table 50025 "BOM Version Lines"
         {
             Caption = 'Parent Item No.';
             NotBlank = true;
-            TableRelation = Item WHERE(Type=CONST(Inventory));
+            TableRelation = Item WHERE(Type = CONST(Inventory));
         }
         field(2; "Line No."; Integer)
         {
@@ -19,35 +19,35 @@ table 50025 "BOM Version Lines"
         {
             Caption = 'Type';
             OptionCaption = ' ,Item,Resource';
-            OptionMembers = " ", Item, Resource;
+            OptionMembers = " ",Item,Resource;
         }
         field(4; "No."; Code[20])
         {
             Caption = 'No.';
-            TableRelation = IF(Type=CONST(Item))Item WHERE(Type=CONST(Inventory))
-            ELSE IF(Type=CONST(Resource))Resource;
+            TableRelation = IF (Type = CONST(Item)) Item WHERE(Type = CONST(Inventory))
+            ELSE IF (Type = CONST(Resource)) Resource;
         }
         field(5; "Assembly BOM"; Boolean)
         {
-            CalcFormula = Exist("BOM Component" WHERE(Type=CONST(Item), "Parent Item No."=FIELD("No.")));
+            CalcFormula = Exist("BOM Component" WHERE(Type = CONST(Item), "Parent Item No." = FIELD("No.")));
             Caption = 'Assembly BOM';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(6; Description; Text[50])
+        field(6; Description; Text[100])
         {
             Caption = 'Description';
         }
         field(7; "Unit of Measure Code"; Code[10])
         {
             Caption = 'Unit of Measure Code';
-            TableRelation = IF(Type=CONST(Item))"Item Unit of Measure".Code WHERE("Item No."=FIELD("No."))
-            ELSE IF(Type=CONST(Resource))"Resource Unit of Measure".Code WHERE("Resource No."=FIELD("No."));
+            TableRelation = IF (Type = CONST(Item)) "Item Unit of Measure".Code WHERE("Item No." = FIELD("No."))
+            ELSE IF (Type = CONST(Resource)) "Resource Unit of Measure".Code WHERE("Resource No." = FIELD("No."));
         }
         field(8; "Quantity per"; Decimal)
         {
             Caption = 'Quantity per';
-            DecimalPlaces = 0: 5;
+            DecimalPlaces = 0 : 5;
             MinValue = 0;
         }
         field(9; Position; Code[10])
@@ -72,7 +72,7 @@ table 50025 "BOM Version Lines"
         }
         field(14; "BOM Description"; Text[100])
         {
-            CalcFormula = Lookup(Item.Description WHERE("No."=FIELD("Parent Item No.")));
+            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Parent Item No.")));
             Caption = 'BOM Description';
             Editable = false;
             FieldClass = FlowField;
@@ -81,12 +81,12 @@ table 50025 "BOM Version Lines"
         {
             Caption = 'Resource Usage Type';
             OptionCaption = 'Direct,Fixed';
-            OptionMembers = Direct, "Fixed";
+            OptionMembers = Direct,"Fixed";
         }
         field(5402; "Variant Code"; Code[50])
         {
             Caption = 'Variant Code';
-            TableRelation = IF(Type=CONST(Item))"Item Variant".Code WHERE("Item No."=FIELD("No."));
+            TableRelation = IF (Type = CONST(Item)) "Item Variant".Code WHERE("Item No." = FIELD("No."));
         }
         field(5900; "Installed in Line No."; Integer)
         {
@@ -95,12 +95,12 @@ table 50025 "BOM Version Lines"
         field(5901; "Installed in Item No."; Code[20])
         {
             Caption = 'Installed in Item No.';
-            TableRelation = IF(Type=CONST(Item))Item;
+            TableRelation = IF (Type = CONST(Item)) Item;
         }
         field(50000; "Cantidad por Lote"; Decimal)
         {
             Caption = 'Cantidad por Lote';
-            DecimalPlaces = 0: 6;
+            DecimalPlaces = 0 : 6;
 
             trigger OnValidate()
             var
@@ -119,7 +119,7 @@ table 50025 "BOM Version Lines"
         }
         field(50003; "Proveedor por Defecto"; Code[20])
         {
-            CalcFormula = Lookup(Item."Vendor No." WHERE("No."=FIELD("No.")));
+            CalcFormula = Lookup(Item."Vendor No." WHERE("No." = FIELD("No.")));
             FieldClass = FlowField;
         }
         field(50004; CosteUnitario; Decimal)
@@ -140,7 +140,7 @@ table 50025 "BOM Version Lines"
             Caption = 'Tipo Recurso';
             Editable = false;
             OptionCaption = ' ,Person,Machine';
-            OptionMembers = " ", Person, Machine;
+            OptionMembers = " ",Person,Machine;
         }
         field(50015; "Related Work Center"; Code[20])
         {
@@ -186,44 +186,57 @@ table 50025 "BOM Version Lines"
     fieldgroups
     {
     }
-    var Text000: Label '%1 cannot be component of itself.';
-    Text001: Label 'You cannot insert item %1 as an assembly component of itself.';
-    procedure CalcItemUnitCost(BOMComponent: Record "BOM Version Lines")ReturnItemUnitCost: Decimal var
+    var
+        Text000: Label '%1 cannot be component of itself.';
+        Text001: Label 'You cannot insert item %1 as an assembly component of itself.';
+
+    procedure CalcItemUnitCost(BOMComponent: Record "BOM Version Lines") ReturnItemUnitCost: Decimal
+    var
         Item: Record Item;
         Resource: Record Resource;
     begin
         //-- #9862
         CLEAR(ReturnItemUnitCost);
-        CASE BOMComponent.Type OF BOMComponent.Type::Item: BEGIN
-            Item.RESET;
-            IF Item.GET(BOMComponent."No.")THEN ReturnItemUnitCost:=Item."Unit Cost";
-        END;
-        BOMComponent.Type::Resource: BEGIN
-            Resource.RESET;
-            IF Resource.GET(BOMComponent."No.")THEN ReturnItemUnitCost:=Resource."Unit Cost";
-        END;
+        CASE BOMComponent.Type OF
+            BOMComponent.Type::Item:
+                BEGIN
+                    Item.RESET;
+                    IF Item.GET(BOMComponent."No.") THEN ReturnItemUnitCost := Item."Unit Cost";
+                END;
+            BOMComponent.Type::Resource:
+                BEGIN
+                    Resource.RESET;
+                    IF Resource.GET(BOMComponent."No.") THEN ReturnItemUnitCost := Resource."Unit Cost";
+                END;
         END;
         EXIT(ReturnItemUnitCost);
-    //++ #9862
+        //++ #9862
     end;
-    procedure ReturnFormat(BOMVersionLines: Record "BOM Version Lines")ReturnText: Text var
+
+    procedure ReturnFormat(BOMVersionLines: Record "BOM Version Lines") ReturnText: Text
+    var
         ItemLocal: Record Item;
     begin
         //-- #9804
         CLEAR(ReturnText);
-        CASE BOMVersionLines.Type OF BOMVersionLines.Type::Item: BEGIN
-            IF ItemLocal.GET(BOMVersionLines."No.")THEN BEGIN
-                ItemLocal.CALCFIELDS("Assembly BOM");
-                IF ItemLocal."Assembly BOM" THEN ReturnText:='Ambiguous';
-            END;
+        CASE BOMVersionLines.Type OF
+            BOMVersionLines.Type::Item:
+                BEGIN
+                    IF ItemLocal.GET(BOMVersionLines."No.") THEN BEGIN
+                        ItemLocal.CALCFIELDS("Assembly BOM");
+                        IF ItemLocal."Assembly BOM" THEN ReturnText := 'Ambiguous';
+                    END;
+                END;
+            BOMVersionLines.Type::" ":
+                BEGIN
+                    IF "Related Work Center" <> '' THEN ReturnText := 'Strong';
+                END;
         END;
-        BOMVersionLines.Type::" ": BEGIN
-            IF "Related Work Center" <> '' THEN ReturnText:='Strong';
-        END;
-        END;
-    //++ #9804
+        //++ #9804
     end;
-    procedure ReturnFormatImportanciaCoste(BOMVersionLines: Record "BOM Version Lines")ReturnText: Text var
+
+    procedure ReturnFormatImportanciaCoste(BOMVersionLines: Record "BOM Version Lines") ReturnText: Text
+    var
         TotalImportanciaCoste: Decimal;
         CalcImportanciaCoste: Decimal;
         BOMVersionLinesCheck: Record "BOM Version Lines";
@@ -236,22 +249,23 @@ table 50025 "BOM Version Lines"
             BOMVersionLinesCheck.RESET;
             BOMVersionLinesCheck.SETRANGE("Parent Item No.", BOMVersionLines."Parent Item No.");
             IF BOMVersionLinesCheck.FINDSET THEN BEGIN
-                REPEAT TotalImportanciaCoste:=TotalImportanciaCoste + BOMVersionLinesCheck."Importancia en Coste";
+                REPEAT
+                    TotalImportanciaCoste := TotalImportanciaCoste + BOMVersionLinesCheck."Importancia en Coste";
                 UNTIL BOMVersionLinesCheck.NEXT = 0;
             END;
             IF TotalImportanciaCoste <> 0 THEN BEGIN
-                CalcImportanciaCoste:=ROUND(((BOMVersionLines."Importancia en Coste" * 100) / TotalImportanciaCoste), 0.01);
+                CalcImportanciaCoste := ROUND(((BOMVersionLines."Importancia en Coste" * 100) / TotalImportanciaCoste), 0.01);
             END;
             IF CalcImportanciaCoste > 10 THEN BEGIN
-                ReturnText:='Unfavorable';
+                ReturnText := 'Unfavorable';
             END
-            ELSE
-            BEGIN
-                IF CalcImportanciaCoste >= 5 THEN ReturnText:='Ambiguous'
+            ELSE BEGIN
+                IF CalcImportanciaCoste >= 5 THEN
+                    ReturnText := 'Ambiguous'
                 ELSE
-                    ReturnText:='Favorable';
+                    ReturnText := 'Favorable';
             END;
         END;
-    //++ #9804
+        //++ #9804
     end;
 }
